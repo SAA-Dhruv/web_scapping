@@ -1,0 +1,21 @@
+from pymongo import mongoclient
+
+
+client= mongoclient("mongodb://localhost:27017/")
+
+db=client["mydatabase"]
+
+collection=db["student"]
+
+
+student={
+    
+    "name":"dhruv",
+    "age":22,
+    "sub":"Dsa"
+}
+
+
+result=collection.insert_one(student)
+
+print("data intert")

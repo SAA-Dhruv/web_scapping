@@ -1,0 +1,15 @@
+# Environment
+.env
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Logs
+*.log
+app_logs/
+
+# Output
+output_documents/
