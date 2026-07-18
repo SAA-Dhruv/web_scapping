@@ -194,10 +194,10 @@ class WebsiteRunRequest(BaseModel):
     )
 
     # Backward compatibility for old request body.
-    website_url: HttpUrl | None = Field(
-        default=None,
-        description="Old field name. Prefer baseUrl.",
-    )
+    # website_url: HttpUrl | None = Field(
+    #     default=None,
+    #     description="Old field name. Prefer baseUrl.",
+    # )
 
     reload_flag: bool = Field(
         default=False,
@@ -263,11 +263,11 @@ class WebsiteRunRequest(BaseModel):
         }
         """
 
-        if self.base_url is None and self.website_url is not None:
-            self.base_url = self.website_url
+        # if self.base_url is None and self.website_url is not None:
+        #     self.base_url = self.website_url
 
-        if self.website_url is None and self.base_url is not None:
-            self.website_url = self.base_url
+        # if self.website_url is None and self.base_url is not None:
+        #     self.website_url = self.base_url
 
         if self.base_url is None:
             raise ValueError("baseUrl is required. You can also send old field website_url.")
@@ -278,9 +278,9 @@ class WebsiteRunRequest(BaseModel):
     def base_url_str(self) -> str:
         return str(self.base_url)
 
-    @property
-    def website_url_str(self) -> str:
-        return str(self.base_url)
+    # @property
+    # def website_url_str(self) -> str:
+    #     return str(self.base_url)
 
 
 class WebsiteRunResponse(BaseModel):
